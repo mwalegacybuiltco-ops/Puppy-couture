@@ -1,0 +1,53 @@
+:root{--bg:#fff;--card:#fff;--ink:#14141a;--muted:#6b6b7a;--border:#e8e8ef;--primary:#5b2cff;--danger:#c62828;--ok:#2e7d32;--shadow:0 10px 30px rgba(20,20,26,.08);--radius:18px;--radius2:28px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#f7f6ff,#fff 240px);color:var(--ink)}
+#app{min-height:100vh}
+.topbar{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 12px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;flex:1}.logo{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--primary);color:#fff;font-size:20px;box-shadow:var(--shadow)}
+.brandname{font-weight:900;letter-spacing:.2px}.tagline{color:var(--muted);font-size:12px;margin-top:2px}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center}
+.main{padding:14px;max-width:980px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);box-shadow:var(--shadow);padding:14px}
+.grid{display:grid;gap:12px}
+.row{display:flex;gap:10px;align-items:center}.spread{justify-content:space-between}
+.h1{font-size:22px;font-weight:900;margin:6px 0 10px}.h2{font-size:16px;font-weight:900;margin:0}
+.p{color:var(--muted);margin:6px 0 0;font-size:13px;line-height:1.45}
+.btn{appearance:none;border:none;cursor:pointer;padding:12px 14px;border-radius:16px;background:var(--primary);color:#fff;font-weight:900}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.ghost{border:1px solid var(--border);background:transparent;color:var(--ink);border-radius:16px;padding:10px 12px;font-weight:900;cursor:pointer}
+.danger{background:var(--danger)}.ok{background:var(--ok)}
+.pill{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--border);padding:6px 10px;border-radius:999px;color:var(--muted);font-size:12px;font-weight:800}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.input,select{width:100%;padding:12px 12px;border-radius:16px;border:1px solid var(--border);background:#fff;font-size:14px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:900;margin:12px 0 6px}
+hr{border:none;border-top:1px solid var(--border);margin:14px 0}
+.product img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:1px solid var(--border)}
+.price{font-weight:900}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(91,44,255,.1);color:var(--primary);font-weight:900;font-size:12px}
+.table{width:100%;border-collapse:separate;border-spacing:0 10px}
+.table th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:0 8px}
+.table td{background:#fff;border:1px solid var(--border);padding:10px 8px;font-size:13px}
+.table td:first-child{border-radius:14px 0 0 14px}.table td:last-child{border-radius:0 14px 14px 0}
+.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}
+.notice{padding:10px 12px;border:1px dashed var(--border);border-radius:16px;background:#fff}
+.kpi{display:flex;flex-direction:column;gap:4px}
+.kpi .num{font-size:20px;font-weight:900}
+.kpi .lbl{font-size:12px;color:var(--muted);font-weight:800}
+
+/* Sidebar */
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:320px;max-width:86vw;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-right:1px solid var(--border);z-index:10;transform:translateX(-102%);transition:transform .2s ease;box-shadow:var(--shadow);padding:12px;overflow:auto}
+.sidebar.open{transform:translateX(0)}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:9}
+.sidehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sidebrand{font-weight:1000;letter-spacing:.2px}
+.sidegroup{margin-top:12px}
+.sidelabel{font-size:11px;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin:10px 6px}
+.sidelink{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-weight:900;padding:10px 10px;border-radius:16px}
+.sidelink:hover{background:rgba(91,44,255,.08)}
+@media (min-width: 980px){
+  /* desktop: sidebar stays open */
+  .sidebar{transform:translateX(0);position:fixed}
+  .backdrop{display:none!important}
+  .main{margin-left:340px;max-width:980px}
+  #menuBtn{display:none}
+  #closeMenuBtn{display:none}
+}
